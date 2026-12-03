@@ -1,0 +1,24 @@
+<view class="login-page">
+  <view class="brand">
+    <view class="brand-mark">SN</view>
+    <view class="brand-name">StockNote</view>
+  </view>
+
+  <view class="login-panel">
+    <view class="panel-subtitle">登录后继续你的交易复盘</view>
+
+    <view class="login-field">
+      <text class="field-label">用户名</text>
+      <input class="input" placeholder-class="input-placeholder" placeholder="请输入用户名" bindinput="onUser" value="{{username}}" />
+    </view>
+
+    <view class="login-field">
+      <text class="field-label">密码</text>
+      <input class="input" password placeholder-class="input-placeholder" placeholder="请输入密码" bindinput="onPwd" value="{{password}}" bindconfirm="doLogin" />
+    </view>
+
+    <button class="btn-primary login-submit" loading="{{loading}}" bindtap="doLogin">登 录</button>
+  </view>
+
+  <view class="login-footer">StockNote · 交易记录与行为复盘</view>
+</view>

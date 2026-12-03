@@ -1,0 +1,58 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page">
+  <view class="card hero-card">
+    <view class="hero-left">
+      <view class="hero-title">交易概览</view>
+      <view class="muted">坚持记录，复盘会更准确</view>
+    </view>
+    <view class="hero-time">
+      <view class="time-label">当前时间</view>
+      <view class="time-value num">{{currentTime}}</view>
+    </view>
+  </view>
+
+  <view class="summary-grid">
+    <view class="sum-card"><view class="label">本月交易</view><view class="value num">{{summary.monthTradeCount || 0}}<text class="unit">笔</text></view></view>
+    <view class="sum-card"><view class="label">本月盈亏</view><view class="value num {{summary.monthPnl >= 0 ? 'up' : 'down'}}">{{u.sign(summary.monthPnl)}}¥{{u.money(summary.monthPnl)}}</view></view>
+    <view class="sum-card"><view class="label">累计交易</view><view class="value num">{{summary.tradeCount || 0}}<text class="unit">笔</text></view></view>
+    <view class="sum-card"><view class="label">累计盈亏</view><view class="value num {{summary.realizedPnl >= 0 ? 'up' : 'down'}}">{{u.sign(summary.realizedPnl)}}¥{{u.money(summary.realizedPnl)}}</view></view>
+    <view class="sum-card"><view class="label">胜率</view><view class="value num">{{winRate}}<text class="unit">%</text></view></view>
+    <view class="sum-card"><view class="label">持仓市值</view><view class="value num">¥{{u.money(summary.positionValue)}}</view></view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">月度盈亏</view>
+    <canvas wx:if="{{monthly.length}}" type="2d" id="monthlyChart" class="chart"></canvas>
+    <view wx:else class="empty">暂无卖出交易，记录卖出后显示月度盈亏</view>
+  </view>
+  <view class="card">
+    <view class="card-title">按标的盈亏</view>
+    <canvas wx:if="{{byInst.length}}" type="2d" id="instrumentChart" class="chart"></canvas>
+    <view wx:else class="empty">暂无卖出交易，记录卖出后显示标的盈亏</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">最近记录</view>
+    <view class="tabs">
+      <view class="tab {{activeTab === 'trades' ? 'active' : ''}}" data-tab="trades" bindtap="switchTab">交易</view>
+      <view class="tab {{activeTab === 'reviews' ? 'active' : ''}}" data-tab="reviews" bindtap="switchTab">复盘</view>
+    </view>
+    <block wx:if="{{activeTab === 'trades'}}">
+      <view class="recent" wx:for="{{recent.trades}}" wx:key="id" bindtap="goTrade" data-id="{{item.id}}">
+        <view class="row-between">
+          <view class="row"><text class="name">{{item.instrumentName || item.instrumentCode}}</text><text class="mini-tag {{item.direction === 'BUY' ? 'buy' : 'sell'}}">{{item.direction === 'BUY' ? '买入' : '卖出'}}</text></view>
+          <text wx:if="{{item.direction === 'SELL'}}" class="num {{u.pnlClass(item.realizedPnl)}}">{{u.sign(item.realizedPnl)}}¥{{u.money(item.realizedPnl)}}</text>
+        </view>
+        <view class="sub">¥{{u.money(item.price, 4)}} × {{item.quantity}} 股 = ¥{{u.money(u.tradeAmount(item))}} · {{u.formatTime(item.tradeTime)}}</view>
+      </view>
+      <view wx:if="{{!recent.trades.length}}" class="empty">暂无交易记录</view>
+    </block>
+    <block wx:else>
+      <view class="recent" wx:for="{{recent.reviews}}" wx:key="id" bindtap="goReview" data-id="{{item.id}}">
+        <view class="name">{{item.title || '复盘'}}</view>
+        <view class="sub">{{item.reviewDate}}</view>
+      </view>
+      <view wx:if="{{!recent.reviews.length}}" class="empty">暂无复盘记录</view>
+    </block>
+  </view>
+</view>

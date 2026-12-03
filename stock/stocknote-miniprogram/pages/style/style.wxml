@@ -1,0 +1,84 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page">
+  <view class="card hero">
+    <view class="muted">交易风格</view>
+    <view class="style-label">{{data.summary.styleLabel || '暂无数据'}}</view>
+    <view class="muted">{{data.summary.styleDescription}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">核心指标</view>
+    <view class="metrics">
+      <view class="metric"><view class="muted">累计交易</view><view class="num">{{data.summary.totalTrades || 0}}</view></view>
+      <view class="metric"><view class="muted">过程分</view><view class="num primary">{{u.money(data.summary.avgProcessScore, 1)}}</view></view>
+      <view class="metric"><view class="muted">结果分</view><view class="num orange">{{u.money(data.summary.avgResultScore, 1)}}</view></view>
+    </view>
+    <view class="divider"></view>
+    <view class="dim-row"><text>计划</text><text class="num">{{u.money(data.summary.avgPlanScore, 1)}}</text></view>
+    <view class="dim-row"><text>纪律</text><text class="num">{{u.money(data.summary.avgDisciplineScore, 1)}}</text></view>
+    <view class="dim-row"><text>情绪</text><text class="num">{{u.money(data.summary.avgEmotionScore, 1)}}</text></view>
+    <view class="dim-row"><text>一致性</text><text class="num">{{u.money(data.summary.avgConsistencyScore, 1)}}</text></view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">四维过程分趋势</view>
+    <canvas wx:if="{{trendData.length}}" type="2d" id="trendChart" class="chart"></canvas>
+    <view wx:else class="empty">暂无趋势数据</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">过程分区间</view>
+    <view class="band-row" wx:for="{{data.processBands}}" wx:key="label">
+      <text class="grow">{{item.label}}</text>
+      <text class="num">{{item.tradeCount}} 笔</text>
+      <text class="muted">结果 {{u.money(item.avgResultScore, 1)}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">高频行为标签 TOP 8</view>
+    <view class="stat-row" wx:for="{{topTags}}" wx:key="code">
+      <text class="rank">{{index + 1}}</text>
+      <text class="grow">{{item.name}}</text>
+      <text class="muted">{{u.groupName(item.tagGroup)}}</text>
+      <text class="num">{{item.useCount}}次</text>
+    </view>
+    <view wx:if="{{!topTags.length}}" class="empty">暂无数据</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">规则命中 TOP 8</view>
+    <view class="stat-row" wx:for="{{data.ruleStats}}" wx:key="ruleCode">
+      <text class="rank">{{index + 1}}</text>
+      <text class="grow">{{item.ruleName}}</text>
+      <text class="num down">{{u.money(item.avgDeduction, 1)}}</text>
+      <text class="muted">{{item.hitCount}}次</text>
+    </view>
+    <view wx:if="{{!data.ruleStats.length}}" class="empty">暂无数据</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">情绪分布</view>
+    <view class="stat-row" wx:for="{{data.emotionStats}}" wx:key="code">
+      <text class="grow">{{item.name}}</text><text class="num">{{item.useCount}}次</text>
+    </view>
+    <view wx:if="{{!data.emotionStats.length}}" class="empty">暂无数据</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">卖出原因分布</view>
+    <view class="stat-row" wx:for="{{data.sellReasonStats}}" wx:key="code">
+      <text class="grow">{{item.name}}</text><text class="num">{{item.useCount}}次</text>
+    </view>
+    <view wx:if="{{!data.sellReasonStats.length}}" class="empty">暂无数据</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">过程 / 结果四象限</view>
+    <view class="quadrant" wx:for="{{data.quadrants}}" wx:key="label">
+      <view class="grow">{{item.label}}</view>
+      <view class="num">{{item.tradeCount}} 笔</view>
+      <view class="muted">过程 {{u.money(item.avgProcessScore, 1)}} · 结果 {{u.money(item.avgResultScore, 1)}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.stocknote.mapper.ReviewTradeMapper">
+
+    <insert id="bind">
+        INSERT INTO review_trade(review_id, trade_id)
+        VALUES(#{reviewId}, #{tradeId})
+        ON DUPLICATE KEY UPDATE trade_id = VALUES(trade_id)
+    </insert>
+
+    <delete id="deleteByReviewId">
+        DELETE FROM review_trade WHERE review_id = #{reviewId}
+    </delete>
+
+    <select id="selectReviewIdsByTradeId" resultType="java.lang.Long">
+        SELECT review_id FROM review_trade WHERE trade_id = #{tradeId}
+    </select>
+
+    <select id="selectByReviewIds" resultType="com.example.stocknote.entity.ReviewTrade">
+        SELECT review_id, trade_id FROM review_trade
+        WHERE review_id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </select>
+
+</mapper>

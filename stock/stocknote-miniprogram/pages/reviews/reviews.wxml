@@ -1,0 +1,25 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page has-fab">
+  <view class="card page-intro">
+    <view class="section-title">复盘记录</view>
+    <view class="muted">回看决策过程，沉淀交易规则</view>
+  </view>
+
+  <view class="card review-item" wx:for="{{rows}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="row-between">
+      <view class="title grow">{{item.title || '复盘'}}</view>
+      <view class="muted">{{item.reviewDate}}</view>
+    </view>
+    <view class="content">{{item.content}}</view>
+    <view class="row scores">
+      <text class="score" wx:if="{{item.emotionScore}}">情绪 {{item.emotionScore}}/5</text>
+      <text class="score" wx:if="{{item.executionScore}}">执行 {{item.executionScore}}/5</text>
+      <text class="ai" wx:if="{{item.aiSummary}}">AI 已总结</text>
+    </view>
+  </view>
+  <view wx:if="{{!rows.length && loaded}}" class="empty">暂无复盘记录，点击右下角“＋”开始记录</view>
+  <view wx:if="{{rows.length >= size}}" class="muted more" bindtap="loadMore">加载更多</view>
+  <button class="fab-round fab-small" hover-class="fab-hover" aria-label="新增复盘" bindtap="goNew">
+    <text class="fab-plus">＋</text>
+  </button>
+</view>

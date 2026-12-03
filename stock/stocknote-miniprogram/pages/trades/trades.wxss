@@ -1,0 +1,32 @@
+.filter-card { padding: 24rpx; }
+.filter-title { font-size: 24rpx; color: #667085; font-weight: 600; margin: 20rpx 0 12rpx; }
+.segmented {
+  display: flex;
+  padding: 6rpx;
+  background: #f2f5f9;
+  border-radius: 20rpx;
+}
+.segment {
+  flex: 1;
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  border-radius: 16rpx;
+  color: #667085;
+  font-size: 26rpx;
+}
+.segment.active {
+  background: #fff;
+  color: var(--primary);
+  font-weight: 700;
+}
+.trade-item { padding: 24rpx; }
+.name { font-size: 30rpx; font-weight: 600; }
+.code { font-size: 24rpx; color: #909399; font-weight: 400; }
+.right { text-align: right; }
+.tagdir { display: inline-block; font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 8rpx; }
+.tagdir.buy { background: #fff2f0; color: var(--up); }
+.tagdir.sell { background: #eaf8f2; color: var(--down); }
+.divider { height: 1rpx; background: #ebeef5; margin: 16rpx 0; }
+.score { font-size: 24rpx; color: var(--primary); }
+.more { text-align: center; padding: 24rpx; }

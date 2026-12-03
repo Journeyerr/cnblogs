@@ -1,0 +1,13 @@
+.title { font-size: 34rpx; font-weight: 600; }
+.scores { margin-top: 12rpx; gap: 16rpx; }
+.score { font-size: 24rpx; color: #909399; }
+.body { font-size: 28rpx; line-height: 1.7; color: #606266; white-space: pre-wrap; }
+.trade-row { display: flex; justify-content: space-between; padding: 14rpx 0; border-bottom: 1rpx solid #f0f2f5; font-size: 26rpx; }
+.thumb { width: 180rpx; height: 180rpx; border-radius: 10rpx; margin: 0 12rpx 12rpx 0; }
+.ai-card { border-left: 6rpx solid #764ba2; }
+.badge { font-size: 20rpx; color: #fff; background: #764ba2; padding: 4rpx 12rpx; border-radius: 8rpx; margin-left: 12rpx; }
+.ai-body { background: #f5f7ff; border: 1rpx solid #e8e0ff; border-radius: 12rpx; padding: 20rpx; font-size: 28rpx; line-height: 1.7; white-space: pre-wrap; color: #4a4a6a; }
+.ai-trade { margin-top: 16rpx; background: #fff; border: 1rpx solid #e8e0ff; border-radius: 12rpx; padding: 20rpx; }
+.rating { color: #764ba2; font-weight: 600; margin-left: 16rpx; }
+.footer { display: flex; gap: 16rpx; margin-top: 24rpx; }
+.footer button { flex: 1; height: 80rpx; line-height: 80rpx; font-size: 28rpx; }

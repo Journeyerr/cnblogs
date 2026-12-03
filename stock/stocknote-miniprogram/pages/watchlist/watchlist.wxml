@@ -1,0 +1,15 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page">
+  <view class="card">
+    <input class="input" placeholder="输入6位代码添加自选" value="{{code}}" bindinput="onInput" />
+    <button class="btn-primary add-btn" bindtap="add">添加</button>
+  </view>
+  <view class="card item" wx:for="{{rows}}" wx:key="id">
+    <view class="row-between" bindtap="goDetail" data-code="{{item.instrumentCode}}">
+      <view class="grow"><view class="name">{{item.instrumentName}}</view><view class="muted">{{item.instrumentCode}}</view></view>
+      <view class="num {{item.changePercent >= 0 ? 'up' : 'down'}}">{{u.money(item.lastPrice, 4)}}</view>
+    </view>
+    <view class="remove" bindtap="remove" data-id="{{item.id}}">删除</view>
+  </view>
+  <view wx:if="{{!rows.length && loaded}}" class="empty">暂无自选股</view>
+</view>

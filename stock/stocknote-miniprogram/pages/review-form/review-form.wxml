@@ -1,0 +1,80 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page form-page">
+  <view class="card">
+    <view class="section-heading">
+      <text class="section-title">基础信息</text>
+      <text class="section-desc">先记录事实</text>
+    </view>
+
+    <view class="form-grid">
+      <view class="form-item">
+        <text class="form-label">复盘日期</text>
+        <picker class="picker" mode="date" value="{{form.reviewDate}}" bindchange="onDate">{{form.reviewDate}}</picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">标题</text>
+        <input class="input" placeholder-class="input-placeholder" placeholder="给这次复盘起个标题" value="{{form.title}}" bindinput="onField" data-k="title" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">正文</text>
+      <textarea class="textarea" placeholder-class="textarea-placeholder" placeholder="记录交易过程与当时的判断" value="{{form.content}}" bindinput="onField" data-k="content" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">改进计划</text>
+      <textarea class="textarea" placeholder-class="textarea-placeholder" placeholder="下次遇到类似情况如何改进" value="{{form.improvement}}" bindinput="onField" data-k="improvement" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-heading">
+      <text class="section-title">状态评分</text>
+      <text class="section-desc">1 到 5 分</text>
+    </view>
+
+    <view class="score-item">
+      <view class="row-between">
+        <text class="form-label">情绪评分</text>
+        <text class="score-value">{{form.emotionScore || 3}} / 5</text>
+      </view>
+      <slider min="1" max="5" step="1" value="{{form.emotionScore || 3}}" bindchange="onEmotion" />
+    </view>
+
+    <view class="score-item">
+      <view class="row-between">
+        <text class="form-label">执行评分</text>
+        <text class="score-value">{{form.executionScore || 3}} / 5</text>
+      </view>
+      <slider min="1" max="5" step="1" value="{{form.executionScore || 3}}" bindchange="onExecution" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-heading">
+      <text class="section-title">关联交易</text>
+      <text class="section-desc">最近 5 天</text>
+    </view>
+    <view class="trade-list">
+      <view wx:for="{{trades}}" wx:key="id" class="trade-row {{item.selected ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="toggleTrade">
+        <view class="grow">{{item.instrumentName}} {{item.direction === 'BUY' ? '买入' : '卖出'}} {{item.quantity}}股</view>
+        <view class="muted">{{u.formatTime(item.tradeTime)}}</view>
+      </view>
+      <view wx:if="{{!trades.length}}" class="empty">最近 5 天暂无交易</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-heading">
+      <text class="section-title">截图</text>
+      <text class="section-desc">可选，用于 AI 交易评价</text>
+    </view>
+    <view class="image-row">
+      <image wx:for="{{images}}" wx:key="url" src="{{item}}" class="thumb" bindtap="preview" data-url="{{item}}" />
+      <button class="mini-btn plain add-image" bindtap="chooseImage">＋ 添加</button>
+    </view>
+  </view>
+
+  <button class="btn-primary footer-btn" loading="{{submitting}}" bindtap="save">保存复盘</button>
+</view>

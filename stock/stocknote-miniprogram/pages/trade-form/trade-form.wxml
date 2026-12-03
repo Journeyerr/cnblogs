@@ -1,0 +1,76 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page form-page">
+  <view class="card info-card" wx:if="{{id}}">
+    <view class="info-title">{{form.instrumentName}} · {{form.direction === 'BUY' ? '买入' : '卖出'}}</view>
+    <view class="muted">{{u.formatTime(form.tradeTime)}}</view>
+    <view class="muted">成交信息不可修改，仅可编辑标签、计划与备注</view>
+  </view>
+
+  <view class="card" wx:if="{{!id}}">
+    <view class="section-heading">
+      <text class="section-title">成交信息</text>
+      <text class="section-desc">新建交易</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">标的代码</text>
+      <input class="input" placeholder-class="input-placeholder" placeholder="请输入 6 位代码" value="{{form.instrumentCode}}" bindinput="onCode" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">交易方向</text>
+      <view class="direction-group">
+        <button class="mini-btn {{form.direction === 'BUY' ? 'primary' : 'plain'}}" data-dir="BUY" bindtap="setDir">买入</button>
+        <button class="mini-btn {{form.direction === 'SELL' ? 'primary' : 'plain'}}" data-dir="SELL" bindtap="setDir">卖出</button>
+      </view>
+    </view>
+
+    <view class="form-grid three">
+      <view class="form-item">
+        <text class="form-label">数量</text>
+        <input class="input" type="number" placeholder-class="input-placeholder" placeholder="100整数倍" value="{{form.quantity}}" bindinput="onField" data-k="quantity" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">价格</text>
+        <input class="input" type="digit" placeholder-class="input-placeholder" placeholder="成交价" value="{{form.price}}" bindinput="onField" data-k="price" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">手续费</text>
+        <input class="input" type="digit" placeholder-class="input-placeholder" placeholder="费用" value="{{form.fee}}" bindinput="onField" data-k="fee" />
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-heading">
+      <text class="section-title">交易记录</text>
+      <text class="section-desc">计划与行为</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">交易计划</text>
+      <checkbox-group bindchange="onPlan">
+        <label class="plan-item"><checkbox value="stop" checked="{{form.hasStopLoss}}" />明确止损位</label>
+        <label class="plan-item"><checkbox value="target" checked="{{form.hasTarget}}" />有目标位</label>
+        <label class="plan-item"><checkbox value="position" checked="{{form.hasPositionPlan}}" />有仓位计划</label>
+      </checkbox-group>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">行为标签</text>
+      <view wx:for="{{tagGroups}}" wx:key="key" wx:for-item="g" class="tag-group">
+        <view class="muted">{{g.label}} ({{g.count}}/2)</view>
+        <view class="row wrap">
+          <text wx:for="{{g.tags}}" wx:key="id" wx:for-item="t" class="tag {{t.selected ? 'active' : ''}}" data-id="{{t.id}}" data-group="{{g.key}}" bindtap="toggleTag">{{t.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">备注</text>
+      <textarea class="textarea" placeholder-class="textarea-placeholder" placeholder="记录买入/卖出理由与当时想法" value="{{form.note}}" bindinput="onNote" />
+    </view>
+  </view>
+
+  <button class="btn-primary footer-btn" loading="{{submitting}}" bindtap="save">保存交易</button>
+</view>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.stocknote.mapper.DashboardMapper">
+
+    <select id="summary" resultType="com.example.stocknote.dto.response.DashboardSummaryVO">
+        SELECT
+          (SELECT COUNT(*) FROM trade WHERE deleted = 0 AND user_id = #{userId}) AS tradeCount,
+          (SELECT COUNT(*) FROM trade WHERE deleted = 0 AND direction = 'SELL' AND user_id = #{userId}) AS sellCount,
+          (SELECT CASE WHEN COUNT(*) = 0 THEN 0 ELSE
+              SUM(CASE WHEN realized_pnl &gt; 0 THEN 1 ELSE 0 END) / COUNT(*) END
+           FROM trade WHERE deleted = 0 AND direction = 'SELL' AND user_id = #{userId}) AS winRate,
+          (SELECT COALESCE(SUM(realized_pnl), 0) FROM trade WHERE deleted = 0 AND user_id = #{userId}) AS realizedPnl,
+          (SELECT COUNT(*) FROM trade WHERE deleted = 0 AND user_id = #{userId}
+            AND trade_time &gt;= DATE_FORMAT(NOW(), '%Y-%m-01')) AS monthTradeCount,
+          (SELECT COALESCE(SUM(realized_pnl), 0) FROM trade WHERE deleted = 0 AND user_id = #{userId}
+            AND trade_time &gt;= DATE_FORMAT(NOW(), '%Y-%m-01')) AS monthPnl
+    </select>
+
+    <select id="monthlyPnl" resultType="com.example.stocknote.dto.response.MonthlyPnlVO">
+        SELECT DATE_FORMAT(trade_time, '%Y-%m') AS month, SUM(realized_pnl) AS pnl
+        FROM trade
+        WHERE deleted = 0 AND direction = 'SELL' AND realized_pnl != 0 AND user_id = #{userId}
+        <if test="year != null"> AND YEAR(trade_time) = #{year} </if>
+        GROUP BY DATE_FORMAT(trade_time, '%Y-%m') ORDER BY month
+    </select>
+
+    <select id="pnlByInstrument" resultType="com.example.stocknote.dto.response.PnlByInstrumentVO">
+        SELECT i.code AS code, i.name AS name,
+               SUM(t.realized_pnl) AS pnl, COUNT(*) AS tradeCount
+        FROM trade t JOIN instrument i ON i.id = t.instrument_id
+        WHERE t.deleted = 0 AND t.direction = 'SELL' AND t.user_id = #{userId}
+        GROUP BY i.id, i.code, i.name ORDER BY pnl DESC
+    </select>
+
+</mapper>

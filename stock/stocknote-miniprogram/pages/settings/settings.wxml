@@ -1,0 +1,39 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page">
+  <view class="card menu" bindtap="goWatchlist">
+    <text class="grow">自选股</text><text class="arrow">›</text>
+  </view>
+  <view class="card menu" bindtap="goInstruments">
+    <text class="grow">标的搜索</text><text class="arrow">›</text>
+  </view>
+  <view class="card menu" bindtap="goStyle">
+    <text class="grow">交易风格</text><text class="arrow">›</text>
+  </view>
+  <view class="card">
+    <view class="card-title">用户管理</view>
+    <view class="user-row" wx:for="{{users}}" wx:key="id">
+      <text class="grow">{{item.username}}</text>
+      <text class="muted">{{u.formatDate(item.createdAt)}}</text>
+    </view>
+    <view class="row user-add">
+      <input class="input grow" placeholder="新用户名" value="{{newUser}}" bindinput="onUser" />
+      <input class="input grow" placeholder="密码" password value="{{newPwd}}" bindinput="onPwd" />
+      <button class="mini-btn primary" size="mini" bindtap="createUser">添加</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">数据导出</view>
+    <view class="row">
+      <button class="btn-plain export" bindtap="exportTrades">导出交易 CSV</button>
+      <button class="btn-plain export" bindtap="exportReviews">导出复盘 CSV</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="muted">StockNote · 交易记录与行为复盘</view>
+    <view class="muted">AppID: 12345678（请替换）</view>
+  </view>
+
+  <button class="logout" bindtap="doLogout">退出登录</button>
+</view>

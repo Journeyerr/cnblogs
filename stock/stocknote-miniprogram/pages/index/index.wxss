@@ -1,0 +1,28 @@
+.hero-card {
+  background: linear-gradient(135deg, #1D3B5C 0%, #2F7CF6 100%);
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hero-left { min-width: 0; }
+.hero-card .muted { color: rgba(255,255,255,.78); }
+.hero-title { color: #fff; font-size: 36rpx; font-weight: 700; margin-bottom: 8rpx; }
+.hero-time { text-align: right; margin-left: 24rpx; flex-shrink: 0; }
+.time-label { color: rgba(255,255,255,.68); font-size: 22rpx; }
+.time-value { color: #fff; font-size: 30rpx; font-weight: 600; margin-top: 6rpx; }
+.summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16rpx; margin-bottom: 24rpx; }
+.sum-card { background: #fff; border: 1rpx solid #e6ebf2; border-radius: 20rpx; padding: 24rpx; }
+.label { color: #8a94a6; font-size: 24rpx; }
+.value { font-size: 36rpx; font-weight: 700; margin-top: 8rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unit { font-size: 24rpx; color: #909399; font-weight: 400; margin-left: 6rpx; }
+.chart { width: 100%; height: 420rpx; }
+.tabs { display: flex; border-bottom: 1rpx solid #ebeef5; margin: 16rpx 0; }
+.tab { padding: 16rpx 32rpx; color: #909399; font-size: 28rpx; }
+.tab.active { color: var(--primary); border-bottom: 4rpx solid var(--primary); font-weight: 600; }
+.recent { padding: 20rpx 0; border-bottom: 1rpx solid #f0f2f5; }
+.name { font-weight: 600; font-size: 28rpx; }
+.mini-tag { font-size: 20rpx; padding: 4rpx 10rpx; border-radius: 6rpx; margin-left: 12rpx; }
+.mini-tag.buy { background: #fff2f0; color: var(--up); }
+.mini-tag.sell { background: #eaf8f2; color: var(--down); }
+.sub { color: #a0a4ac; font-size: 24rpx; margin-top: 8rpx; }

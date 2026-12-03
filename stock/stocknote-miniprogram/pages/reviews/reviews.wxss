@@ -1,0 +1,42 @@
+.page-intro {
+  background: #f4f9ff;
+}
+.review-item { padding: 26rpx; }
+.title { font-size: 30rpx; font-weight: 700; }
+.content {
+  font-size: 26rpx;
+  color: #667085;
+  margin-top: 14rpx;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.scores { margin-top: 18rpx; gap: 12rpx; }
+.score {
+  font-size: 22rpx;
+  color: #667085;
+  background: #f3f6fa;
+  border-radius: 10rpx;
+  padding: 8rpx 14rpx;
+}
+.ai {
+  font-size: 22rpx;
+  color: #6d4aff;
+  background: #f2edff;
+  border-radius: 10rpx;
+  padding: 8rpx 14rpx;
+}
+.more { text-align: center; padding: 24rpx; }
+
+.fab-round.fab-small {
+  width: 88rpx;
+  height: 88rpx;
+  right: 34rpx;
+  bottom: 176rpx;
+}
+.fab-round.fab-small .fab-plus {
+  font-size: 52rpx;
+  line-height: 52rpx;
+  margin-top: -4rpx;
+}

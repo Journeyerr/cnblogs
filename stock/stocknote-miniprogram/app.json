@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/positions/positions",
+    "pages/trades/trades",
+    "pages/style/style",
+    "pages/reviews/reviews",
+    "pages/settings/settings",
+    "pages/trade-form/trade-form",
+    "pages/trade-detail/trade-detail",
+    "pages/review-form/review-form",
+    "pages/review-detail/review-detail",
+    "pages/instruments/instruments",
+    "pages/instrument-detail/instrument-detail",
+    "pages/watchlist/watchlist"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1D3B5C",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "StockNote",
+    "backgroundColor": "#f5f7fa",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#909399",
+    "selectedColor": "#1D3B5C",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/positions/positions", "text": "持仓" },
+      { "pagePath": "pages/trades/trades", "text": "交易" },
+      { "pagePath": "pages/reviews/reviews", "text": "复盘" },
+      { "pagePath": "pages/settings/settings", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

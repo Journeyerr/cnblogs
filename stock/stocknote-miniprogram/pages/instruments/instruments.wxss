@@ -1,0 +1,4 @@
+.search-btn { margin-top: 16rpx; height: 76rpx; line-height: 76rpx; font-size: 28rpx; }
+.item { padding: 24rpx; }
+.name { font-size: 30rpx; font-weight: 600; }
+.right { text-align: right; }

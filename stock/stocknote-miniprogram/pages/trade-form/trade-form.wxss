@@ -1,0 +1,18 @@
+.form-page { padding-bottom: 48rpx; }
+.info-card { background: #f4f9ff; }
+.info-title { font-size: 32rpx; font-weight: 700; margin-bottom: 10rpx; }
+
+.direction-group { display: flex; gap: 16rpx; }
+.direction-group .mini-btn { min-width: 160rpx; }
+
+.plan-item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 58rpx;
+  margin-right: 20rpx;
+  color: #4b5563;
+  font-size: 26rpx;
+}
+.tag-group { margin-bottom: 18rpx; }
+
+.footer-btn { width: 100%; margin-top: 8rpx; }

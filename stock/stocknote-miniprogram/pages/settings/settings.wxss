@@ -1,0 +1,9 @@
+.menu { display: flex; align-items: center; padding: 28rpx; font-size: 30rpx; }
+.arrow { color: #c0c4cc; font-size: 40rpx; }
+.user-row { display: flex; justify-content: space-between; padding: 16rpx 0; border-bottom: 1rpx solid #f0f2f5; font-size: 28rpx; }
+.user-add { margin-top: 20rpx; gap: 12rpx; }
+.input { padding: 12rpx; font-size: 26rpx; }
+.mini-btn { font-size: 24rpx; border-radius: 10rpx; }
+.mini-btn.primary { background: var(--primary); color: #fff; }
+.export { flex: 1; font-size: 26rpx; margin: 0 8rpx; }
+.logout { background: #fff; color: var(--up); border: 1rpx solid #ffd3ce; border-radius: 14rpx; height: 84rpx; line-height: 84rpx; font-size: 28rpx; }

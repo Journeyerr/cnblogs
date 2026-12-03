@@ -1,0 +1,58 @@
+function toNumber(v) {
+  if (v === null || v === undefined || v === '') return 0
+  return v * 1
+}
+
+function money(v, scale) {
+  if (v === null || v === undefined || v === '') return '-'
+  var s = 2
+  if (scale !== undefined) s = scale
+  var n = toNumber(v)
+  return n.toFixed(s)
+}
+
+function sign(v) {
+  var n = toNumber(v)
+  if (n >= 0) return '+'
+  return ''
+}
+
+function pnlClass(v) {
+  var n = toNumber(v)
+  if (n > 0) return 'up'
+  if (n < 0) return 'down'
+  return ''
+}
+
+function tradeAmount(t) {
+  if (!t) return 0
+  return toNumber(t.price) * toNumber(t.quantity)
+}
+
+function formatTime(v) {
+  if (!v) return '-'
+  var s = '' + v
+  s = s.replace('T', ' ')
+  return s.slice(0, 16)
+}
+
+function formatDate(v) {
+  if (!v) return '-'
+  var s = '' + v
+  return s.slice(0, 10)
+}
+
+function dimName(d) {
+  var map = { PLAN: '计划', DISCIPLINE: '纪律', EMOTION: '情绪', CONSISTENCY: '一致性' }
+  return map[d] || d
+}
+
+function groupName(g) {
+  var map = { DECISION: '决策依据', EXECUTION: '执行质量', EMOTION: '情绪状态', SELL_REASON: '卖出原因' }
+  return map[g] || g
+}
+
+module.exports = {
+  money: money, sign: sign, pnlClass: pnlClass, tradeAmount: tradeAmount,
+  formatTime: formatTime, formatDate: formatDate, dimName: dimName, groupName: groupName
+}

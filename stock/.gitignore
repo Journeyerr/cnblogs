@@ -1,0 +1,43 @@
+# Build output
+**/target/
+**/build/
+**/dist/
+**/node_modules/
+deploy/
+
+# Local env files
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+
+# Spring Boot local/profile configs
+**/src/main/resources/application-local.yml
+**/src/main/resources/application-local.yaml
+**/src/main/resources/application-local.properties
+**/src/main/resources/application-dev.yml
+**/src/main/resources/application-dev.yaml
+**/src/main/resources/application-dev.properties
+**/src/main/resources/application-prod.yml
+**/src/main/resources/application-prod.yaml
+**/src/main/resources/application-prod.properties
+**/src/main/resources/application-test.yml
+**/src/main/resources/application-test.yaml
+**/src/main/resources/application-test.properties
+
+# IDE
+**/.idea/
+**/.vscode/
+**/*.iml
+**/project.private.config.json
+
+# Certificates and keys
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
+
+# Logs and OS files
+**/*.log
+**/.DS_Store

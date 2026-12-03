@@ -1,0 +1,4 @@
+.name { font-size: 36rpx; font-weight: 600; }
+.price-row { margin-top: 16rpx; }
+.big { font-size: 52rpx; font-weight: 600; }
+.chart { width: 100%; height: 480rpx; }

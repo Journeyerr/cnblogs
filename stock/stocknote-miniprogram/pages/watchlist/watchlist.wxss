@@ -1,0 +1,4 @@
+.add-btn { margin-top: 16rpx; height: 76rpx; line-height: 76rpx; font-size: 28rpx; }
+.item { padding: 24rpx; }
+.name { font-size: 30rpx; font-weight: 600; }
+.remove { text-align: right; color: var(--up); font-size: 24rpx; margin-top: 12rpx; }

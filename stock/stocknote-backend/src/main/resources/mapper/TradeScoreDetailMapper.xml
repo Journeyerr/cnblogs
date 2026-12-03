@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.stocknote.mapper.TradeScoreDetailMapper">
+
+    <delete id="deleteByTradeId">
+        DELETE FROM trade_score_detail WHERE trade_id = #{tradeId}
+    </delete>
+
+    <select id="selectByTradeId" resultType="com.example.stocknote.entity.TradeScoreDetail">
+        SELECT * FROM trade_score_detail WHERE trade_id = #{tradeId} ORDER BY id
+    </select>
+
+    <select id="selectByTradeIds" resultType="com.example.stocknote.entity.TradeScoreDetail">
+        SELECT * FROM trade_score_detail
+        WHERE trade_id IN
+        <foreach collection="tradeIds" item="id" open="(" separator="," close=")">#{id}</foreach>
+        ORDER BY trade_id, id
+    </select>
+
+</mapper>

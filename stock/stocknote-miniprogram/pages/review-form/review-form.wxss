@@ -1,0 +1,33 @@
+.form-page { padding-bottom: 48rpx; }
+
+.score-item { margin-bottom: 28rpx; }
+.score-value { color: var(--primary); font-size: 26rpx; font-weight: 600; }
+
+.trade-list {
+  border: 1rpx solid #e6ebf2;
+  border-radius: 18rpx;
+  max-height: 420rpx;
+  overflow-y: auto;
+  background: #fff;
+}
+.trade-row {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 22rpx;
+  border-bottom: 1rpx solid #f0f2f5;
+  font-size: 26rpx;
+}
+.trade-row.selected { background: #ecf5ff; color: var(--primary); font-weight: 600; }
+.trade-list .empty { padding: 32rpx 20rpx; border: none; background: transparent; }
+
+.image-row { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.thumb { width: 140rpx; height: 140rpx; border-radius: 16rpx; }
+.add-image {
+  width: 160rpx;
+  height: 140rpx;
+  line-height: 136rpx;
+  padding: 0;
+  border-style: dashed;
+}
+
+.footer-btn { width: 100%; margin-top: 8rpx; }

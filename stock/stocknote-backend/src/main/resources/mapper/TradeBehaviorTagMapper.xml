@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.stocknote.mapper.TradeBehaviorTagMapper">
+
+    <delete id="deleteByTradeId">
+        DELETE FROM trade_behavior_tag WHERE trade_id = #{tradeId}
+    </delete>
+
+    <delete id="deleteManualByTradeId">
+        DELETE FROM trade_behavior_tag WHERE trade_id = #{tradeId} AND source = 'MANUAL'
+    </delete>
+
+    <delete id="deleteRuleByTradeId">
+        DELETE FROM trade_behavior_tag WHERE trade_id = #{tradeId} AND source = 'RULE'
+    </delete>
+
+    <select id="selectConfirmedByUserId" resultType="com.example.stocknote.entity.TradeBehaviorTag">
+        SELECT t.* FROM trade_behavior_tag t
+        JOIN trade tr ON tr.id = t.trade_id
+        WHERE tr.user_id = #{userId} AND tr.deleted = 0 AND t.status = 'CONFIRMED'
+    </select>
+
+    <select id="selectByTradeId" resultType="com.example.stocknote.entity.TradeBehaviorTag">
+        SELECT * FROM trade_behavior_tag WHERE trade_id = #{tradeId} ORDER BY id
+    </select>
+
+    <select id="selectByTradeIds" resultType="com.example.stocknote.entity.TradeBehaviorTag">
+        SELECT t.* FROM trade_behavior_tag t
+        JOIN trade tr ON tr.id = t.trade_id AND tr.deleted = 0
+        WHERE t.trade_id IN
+        <foreach collection="tradeIds" item="id" open="(" separator="," close=")">#{id}</foreach>
+        ORDER BY t.trade_id, t.id
+    </select>
+
+</mapper>

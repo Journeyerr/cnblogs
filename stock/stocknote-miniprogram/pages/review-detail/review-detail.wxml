@@ -1,0 +1,49 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page" wx:if="{{review.id}}">
+  <view class="card">
+    <view class="row-between">
+      <view class="title grow">{{review.title}}</view>
+      <view class="muted">{{review.reviewDate}}</view>
+    </view>
+    <view class="row scores" wx:if="{{review.emotionScore || review.executionScore}}">
+      <text class="score" wx:if="{{review.emotionScore}}">情绪 {{review.emotionScore}}/5</text>
+      <text class="score" wx:if="{{review.executionScore}}">执行 {{review.executionScore}}/5</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{review.content}}">
+    <view class="card-title">复盘正文</view>
+    <view class="body">{{review.content}}</view>
+  </view>
+  <view class="card" wx:if="{{review.improvement}}">
+    <view class="card-title">改进计划</view>
+    <view class="body">{{review.improvement}}</view>
+  </view>
+  <view class="card" wx:if="{{trades.length}}">
+    <view class="card-title">关联交易</view>
+    <view class="trade-row" wx:for="{{trades}}" wx:key="id">
+      <view class="grow">{{item.instrumentName}} {{item.direction === 'BUY' ? '买入' : '卖出'}} {{item.quantity}}股</view>
+      <view class="muted">{{u.formatTime(item.tradeTime)}}</view>
+    </view>
+  </view>
+  <view class="card" wx:if="{{review.imageUrls.length}}">
+    <view class="card-title">图片</view>
+    <view class="row wrap">
+      <image wx:for="{{review.imageUrls}}" wx:key="index" src="{{item}}" class="thumb" bindtap="preview" data-url="{{item}}" />
+    </view>
+  </view>
+
+  <view class="card ai-card" wx:if="{{review.aiSummary || review.aiTradeComment}}">
+    <view class="card-title">AI 复盘总结 <text class="badge">DeepSeek</text></view>
+    <view class="ai-body" wx:if="{{review.aiSummary}}">{{review.aiSummary}}</view>
+    <view class="ai-trade" wx:if="{{review.aiTradeRating || review.aiTradeComment}}">
+      <view class="row"><text class="muted">交易评价</text><text class="rating">{{review.aiTradeRating}}/5</text></view>
+      <view class="body">{{review.aiTradeComment}}</view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <button class="btn-plain" bindtap="goEdit">编辑</button>
+    <button class="btn-danger" bindtap="remove">删除</button>
+  </view>
+</view>

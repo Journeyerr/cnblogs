@@ -1,0 +1,14 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page">
+  <view class="card">
+    <input class="input" placeholder="输入代码或名称" value="{{keyword}}" bindinput="onInput" bindconfirm="search" />
+    <button class="btn-primary search-btn" bindtap="search">搜索</button>
+  </view>
+  <view class="card item" wx:for="{{rows}}" wx:key="code" bindtap="goDetail" data-code="{{item.code}}">
+    <view class="row-between">
+      <view class="grow"><view class="name">{{item.name}}</view><view class="muted">{{item.code}} · {{item.market}}</view></view>
+      <view class="right"><view class="num {{item.changePercent >= 0 ? 'up' : 'down'}}">{{u.money(item.lastPrice, 4)}}</view><view class="muted">{{u.sign(item.changePercent)}}{{u.money(item.changePercent)}}%</view></view>
+    </view>
+  </view>
+  <view wx:if="{{searched && !rows.length}}" class="empty">未找到相关标的</view>
+</view>

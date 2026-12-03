@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "首页",
+  "navigationBarBackgroundColor": "#1D3B5C",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true
+}

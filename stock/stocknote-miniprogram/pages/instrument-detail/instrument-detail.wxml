@@ -1,0 +1,16 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page" wx:if="{{info.code}}">
+  <view class="card">
+    <view class="name">{{info.name}} <text class="muted">{{info.code}}</text></view>
+    <view class="row-between price-row">
+      <view class="big num {{info.changePercent >= 0 ? 'up' : 'down'}}">{{u.money(info.lastPrice, 4)}}</view>
+      <view class="num {{info.changePercent >= 0 ? 'up' : 'down'}}">{{u.sign(info.changePercent)}}{{u.money(info.changePercent)}}%</view>
+    </view>
+    <view class="muted" wx:if="{{info.stale}}">行情缓存数据</view>
+  </view>
+  <view class="card">
+    <view class="card-title">日K走势（收盘价）</view>
+    <canvas wx:if="{{points.length}}" type="2d" id="klineChart" class="chart"></canvas>
+    <view wx:else class="empty">暂无K线数据</view>
+  </view>
+</view>

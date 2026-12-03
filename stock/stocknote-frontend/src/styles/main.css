@@ -1,0 +1,15 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; background: #f5f7fa; color: #303133; }
+.app-main { padding: 16px; max-width: 1200px; margin: 0 auto; }
+.ceil-card { margin-bottom: 12px; }
+.mobile-only { display: none; }
+@media (max-width: 768px) {
+  .el-table { display: none; }
+  .mobile-only { display: block; }
+  .app-main { padding: 10px; }
+  .el-form-item { margin-bottom: 12px; }
+}
+.up { color: #f56c6c; }
+.down { color: #67c23a; }
+.stale-tag { color: #e6a23c; font-size: 12px; }

@@ -1,0 +1,124 @@
+<wxs src="../../utils/util.wxs" module="u" />
+<view class="page has-fab">
+  <view class="card sum-card">
+    <view class="row-between">
+      <view><view class="muted">持仓总市值</view><view class="big num">¥{{u.money(totalValue)}}</view></view>
+      <view class="right"><view class="muted">浮动盈亏</view><view class="big num {{floatPnl >= 0 ? 'up' : 'down'}}">{{u.sign(floatPnl)}}¥{{u.money(floatPnl)}}</view></view>
+    </view>
+  </view>
+
+  <view class="card position-card" wx:for="{{rows}}" wx:key="instrumentId">
+    <view class="row-between">
+      <view class="grow">
+        <view class="name">{{item.instrumentName}}</view>
+        <view class="muted">{{item.instrumentCode}} · 持有 {{item.quantity}} 股</view>
+      </view>
+      <view class="right">
+        <view class="num {{item.floatingPnl >= 0 ? 'up' : 'down'}}">{{u.sign(item.floatingPnl)}}¥{{u.money(item.floatingPnl)}}</view>
+        <view class="muted num">成本 {{u.money(item.costBasis, 4)}}</view>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="row-between">
+      <view class="muted">市值 ¥{{u.money(item.marketValue)}} · {{item.holdDays}} 天</view>
+      <view class="actions">
+        <button class="action-btn buy" size="mini" data-item="{{item}}" data-dir="BUY" bindtap="openTrade">买入</button>
+        <button class="action-btn sell" size="mini" data-item="{{item}}" data-dir="SELL" bindtap="openTrade">卖出</button>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{!rows.length && loaded}}" class="empty">暂无持仓，点击右下角“＋”开始记录</view>
+
+  <button class="fab-round fab-small" hover-class="fab-hover" aria-label="新增持仓" bindtap="addPosition">
+    <text class="fab-plus">＋</text>
+  </button>
+
+  <view wx:if="{{tradeVisible}}" class="mask" bindtap="closeTrade">
+    <view class="sheet" catchtap="noop">
+      <view class="sheet-title">{{title}}</view>
+
+      <view class="sheet-body">
+        <view class="form-item">
+          <text class="form-label">持仓标的</text>
+          <view class="instrument-row">
+            <input wx:if="{{!target}}" class="input grow" placeholder-class="input-placeholder" placeholder="输入名称或代码搜索" value="{{form.instrumentLabel}}" bindinput="onInstrumentInput" bindconfirm="searchInstrument" />
+            <view wx:else class="holding-target grow">
+              <text>{{form.instrumentLabel}}</text>
+              <text class="hold-info">持股 {{holding}} 股</text>
+              <text wx:if="{{direction === 'SELL'}}" class="muted">卖后剩 {{afterSell}} 股</text>
+            </view>
+            <view class="ocr-inline">
+              <button class="mini-btn plain" size="mini" bindtap="chooseImage">拍照</button>
+              <button wx:if="{{ocrUrl}}" class="mini-btn primary" size="mini" loading="{{ocrLoading}}" bindtap="recognize">识别</button>
+            </view>
+          </view>
+          <view wx:if="{{suggestions.length}}" class="suggestions">
+            <view class="suggestion" wx:for="{{suggestions}}" wx:key="code" data-item="{{item}}" bindtap="selectInstrument">{{item.name}} ({{item.code}})</view>
+          </view>
+        </view>
+
+        <view wx:if="{{direction === 'SELL' && availableRatios.length}}" class="form-item">
+          <text class="form-label">快捷仓位</text>
+          <view class="row wrap">
+            <button wx:for="{{availableRatios}}" wx:key="label" size="mini" class="mini-btn {{form.quantity === item.quantity ? 'primary' : 'plain'}}" data-qty="{{item.quantity}}" bindtap="applyRatio">{{item.label}}</button>
+          </view>
+        </view>
+
+        <view class="form-grid three">
+          <view class="form-item">
+            <text class="form-label">数量</text>
+            <input class="input" type="number" placeholder-class="input-placeholder" placeholder="100 的整数倍" value="{{form.quantity}}" bindinput="onQuantity" />
+          </view>
+          <view class="form-item">
+            <text class="form-label">成交价格</text>
+            <input class="input" type="digit" placeholder-class="input-placeholder" placeholder="价格" value="{{form.price}}" bindinput="onPrice" />
+          </view>
+          <view class="form-item">
+            <text class="form-label">手续费</text>
+            <input class="input" type="digit" placeholder-class="input-placeholder" placeholder="费用" value="{{form.fee}}" bindinput="onFee" />
+          </view>
+        </view>
+
+        <view class="form-grid">
+          <view class="form-item">
+            <text class="form-label">成交日期</text>
+            <picker class="picker" mode="date" value="{{tradeDate}}" bindchange="onDate">{{tradeDate}}</picker>
+          </view>
+          <view class="form-item">
+            <text class="form-label">成交时间</text>
+            <picker class="picker" mode="time" value="{{tradeTime}}" bindchange="onTime">{{tradeTime}}</picker>
+          </view>
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">交易计划</text>
+          <checkbox-group bindchange="onPlan">
+            <label class="plan-item"><checkbox value="stop" checked="{{form.hasStopLoss}}" />明确止损位</label>
+            <label class="plan-item"><checkbox value="target" checked="{{form.hasTarget}}" />有目标位</label>
+            <label class="plan-item"><checkbox value="position" checked="{{form.hasPositionPlan}}" />有仓位计划</label>
+          </checkbox-group>
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">行为标签（必选分组：决策/执行/情绪{{direction === 'SELL' ? '/卖出原因' : ''}}）</text>
+          <view wx:for="{{tagGroups}}" wx:key="key" wx:for-item="g" class="tag-group">
+            <view class="muted">{{g.label}} <text wx:if="{{g.required}}">必选</text> ({{g.count}}/2)</view>
+            <view class="row wrap">
+              <text wx:for="{{g.tags}}" wx:key="id" wx:for-item="t" class="tag {{t.selected ? 'active' : ''}}" data-id="{{t.id}}" data-group="{{g.key}}" bindtap="toggleTag">{{t.name}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">备注</text>
+          <textarea class="textarea" placeholder-class="textarea-placeholder" placeholder="可记录买入/卖出理由" value="{{form.note}}" bindinput="onNote" />
+        </view>
+      </view>
+
+      <view class="sheet-footer">
+        <button class="btn-plain" bindtap="closeTrade">取消</button>
+        <button class="btn-primary" loading="{{submitting}}" bindtap="submitTrade">确认{{direction === 'BUY' ? '买入' : '卖出'}}</button>
+      </view>
+    </view>
+  </view>
+</view>
