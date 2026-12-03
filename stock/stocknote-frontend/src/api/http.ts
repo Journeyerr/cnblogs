@@ -1,7 +1,11 @@
 import axios from 'axios'
 import { useAuthStore } from '@/stores/auth'
 
-const http = axios.create({ baseURL: '/api', timeout: 10000 })
+const isDev = Boolean((import.meta as any).env?.DEV)
+const http = axios.create({
+  baseURL: isDev ? '/api' : 'https://stockapi.echophp.top/api',
+  timeout: 10000
+})
 
 let refreshing: Promise<boolean> | null = null
 

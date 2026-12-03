@@ -1,7 +1,7 @@
 const auth = require('./auth')
 
-// 开发环境：勾选「不校验合法域名」；生产环境改为部署域名
-const BASE_URL = 'http://localhost:8080/api'
+// 生产环境 API 域名；微信小程序后台需配置 request/uploadFile 合法域名
+const BASE_URL = 'https://stockapi.echophp.top/api'
 
 let refreshing = null
 
