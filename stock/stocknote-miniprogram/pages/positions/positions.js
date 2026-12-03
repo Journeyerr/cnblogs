@@ -9,7 +9,7 @@ Page({
     form: {}, holding: 0, afterSell: 0, availableRatios: [],
     tradeDate: '', tradeTime: '', suggestions: [],
     behaviorTags: [], tagGroups: [], selectedTags: [],
-    ocrUrl: '', ocrLoading: false, submitting: false, feeManuallySet: false
+    ocrUrl: '', ocrVisible: false, ocrLoading: false, submitting: false, feeManuallySet: false
   },
   onLoad() { if (!auth.isLogin()) { wx.reLaunch({ url: '/pages/login/login' }); return } },
   onShow() { this.load() },
@@ -105,21 +105,16 @@ Page({
       'form.price': item.lastPrice || this.data.form.price
     }, () => this.recalcFee())
   },
-  async chooseImage() {
+  async recognizeText() {
+    if (this.data.ocrLoading) return
+    this.setData({ ocrLoading: true })
     try {
       const res = await wx.chooseMedia({ count: 1, mediaType: ['image'], sourceType: ['album', 'camera'] })
-      wx.showLoading({ title: '上传中' })
+      wx.showLoading({ title: '识别中' })
       const data = await api.upload(res.tempFiles[0].tempFilePath, 'TRADE', 0)
       wx.hideLoading()
       this.setData({ ocrUrl: data.url, 'form.attachmentIds': [data.id] })
-      util.toast('上传成功，点击识别')
-    } catch (e) { wx.hideLoading(); if (e.message) util.toast(e.message) }
-  },
-  async recognize() {
-    if (!this.data.ocrUrl) return
-    this.setData({ ocrLoading: true })
-    try {
-      const d = await api.trades.recognize(this.data.ocrUrl) || {}
+      const d = await api.trades.recognize(data.url) || {}
       const patch = {}
       if (d.direction) patch.direction = d.direction
       if (d.price != null) patch['form.price'] = Number(d.price)
@@ -137,7 +132,12 @@ Page({
       patch.feeManuallySet = d.fee != null
       this.setData(patch, () => this.recalc())
       util.toast('识别完成，请核对')
-    } catch (e) { util.toast(e.message) } finally { this.setData({ ocrLoading: false }) }
+    } catch (e) {
+      wx.hideLoading()
+      if (e.message) util.toast(e.message)
+    } finally {
+      this.setData({ ocrLoading: false })
+    }
   },
   async loadTags() {
     try {

@@ -1,34 +1,62 @@
 <wxs src="../../utils/util.wxs" module="u" />
 <view class="page" wx:if="{{detail.id}}">
-  <view class="card">
+  <view class="card hero-card {{detail.direction === 'BUY' ? 'buy' : 'sell'}}">
     <view class="row-between">
-      <view class="title">{{detail.instrumentName}} <text class="muted">{{detail.instrumentCode}}</text></view>
+      <view class="grow">
+        <view class="title">{{detail.instrumentName}}<text class="code">{{detail.instrumentCode}}</text></view>
+        <view class="muted trade-time">{{u.formatTime(detail.tradeTime)}}</view>
+      </view>
       <view class="tagdir {{detail.direction === 'BUY' ? 'buy' : 'sell'}}">{{detail.direction === 'BUY' ? '买入' : '卖出'}}</view>
     </view>
-    <view class="muted">{{u.formatTime(detail.tradeTime)}}</view>
-    <view class="divider"></view>
-    <view class="kv"><text>成交价格</text><text class="num">{{u.money(detail.price, 4)}}</text></view>
-    <view class="kv"><text>成交数量</text><text class="num">{{detail.quantity}} 股</text></view>
-    <view class="kv"><text>成交金额</text><text class="num">¥{{u.money(u.tradeAmount(detail))}}</text></view>
-    <view class="kv"><text>手续费</text><text class="num">¥{{u.money(detail.fee)}}</text></view>
-    <view class="kv" wx:if="{{detail.direction === 'SELL'}}"><text>已实现盈亏</text><text class="num {{u.pnlClass(detail.realizedPnl)}}">{{u.sign(detail.realizedPnl)}}¥{{u.money(detail.realizedPnl)}}</text></view>
-    <view class="kv" wx:if="{{detail.note}}"><text>备注</text><text>{{detail.note}}</text></view>
+
+    <view class="hero-amount">
+      <view class="muted">成交金额</view>
+      <view class="amount num">¥{{u.money(u.tradeAmount(detail))}}</view>
+      <view wx:if="{{detail.direction === 'SELL'}}" class="realized {{u.pnlClass(detail.realizedPnl)}}">
+        {{u.sign(detail.realizedPnl)}}¥{{u.money(detail.realizedPnl)}} 已实现盈亏
+      </view>
+    </view>
+
+    <view class="hero-metrics">
+      <view class="metric"><text class="muted">成交价格</text><text class="num">{{u.money(detail.price, 4)}}</text></view>
+      <view class="metric"><text class="muted">成交数量</text><text class="num">{{detail.quantity}} 股</text></view>
+      <view class="metric"><text class="muted">手续费</text><text class="num">¥{{u.money(detail.fee)}}</text></view>
+    </view>
+
+    <view wx:if="{{detail.note}}" class="note-box">
+      <text class="muted">备注</text>
+      <text>{{detail.note}}</text>
+    </view>
   </view>
 
   <view class="card">
-    <view class="card-title">过程分与结果分</view>
+    <view class="section-heading">
+      <text class="section-title">过程分与结果分</text>
+      <text class="section-desc">交易复盘</text>
+    </view>
     <view class="score-grid">
       <view class="score-cell"><text>计划</text><text class="num">{{u.money(detail.planScore, 0)}}</text></view>
       <view class="score-cell"><text>纪律</text><text class="num">{{u.money(detail.disciplineScore, 0)}}</text></view>
       <view class="score-cell"><text>情绪</text><text class="num">{{u.money(detail.emotionScore, 0)}}</text></view>
       <view class="score-cell"><text>一致性</text><text class="num">{{u.money(detail.consistencyScore, 0)}}</text></view>
-      <view class="score-cell primary"><text>过程总分</text><text class="num">{{u.money(detail.processScore, 0)}}</text></view>
-      <view class="score-cell result"><text>结果分</text><text class="num">{{u.money(detail.resultScore, 0)}}</text></view>
+    </view>
+    <view class="score-summary">
+      <view class="score-total primary">
+        <text>过程总分</text>
+        <text class="num">{{u.money(detail.processScore, 0)}}</text>
+      </view>
+      <view class="score-total result">
+        <text>结果分</text>
+        <text class="num">{{u.money(detail.resultScore, 0)}}</text>
+      </view>
     </view>
   </view>
 
   <view class="card" wx:if="{{detail.scoreDetails.length}}">
-    <view class="card-title">加减分明细</view>
+    <view class="section-heading">
+      <text class="section-title">加减分明细</text>
+      <text class="section-desc">{{detail.scoreDetails.length}} 项</text>
+    </view>
     <view class="detail-row" wx:for="{{detail.scoreDetails}}" wx:key="index">
       <text class="dim">{{u.dimName(item.dimension)}}</text>
       <text class="grow">{{item.itemName}}</text>
@@ -37,24 +65,36 @@
   </view>
 
   <view class="card">
-    <view class="card-title">行为标签</view>
-    <view class="row wrap">
+    <view class="section-heading">
+      <text class="section-title">行为标签</text>
+      <text class="section-desc">已确认</text>
+    </view>
+    <view class="row wrap tag-list">
       <text class="tag" wx:for="{{confirmedTags}}" wx:key="id">{{item.name}}</text>
     </view>
     <view wx:if="{{!confirmedTags.length}}" class="muted">无</view>
   </view>
 
   <view class="card" wx:if="{{detail.pendingTags.length}}">
-    <view class="card-title">待确认标签</view>
+    <view class="section-heading">
+      <text class="section-title">待确认标签</text>
+      <text class="section-desc">{{detail.pendingTags.length}} 项待处理</text>
+    </view>
     <view class="pending-row" wx:for="{{detail.pendingTags}}" wx:key="id">
-      <view class="grow"><view>{{item.name}}</view><view class="muted">{{item.reason}}</view></view>
+      <view class="grow">
+        <view class="pending-name">{{item.name}}</view>
+        <view class="muted">{{item.reason}}</view>
+      </view>
       <button size="mini" class="mini-btn primary" data-id="{{item.id}}" data-act="confirm" bindtap="handlePending">确认</button>
       <button size="mini" class="mini-btn plain" data-id="{{item.id}}" data-act="ignore" bindtap="handlePending">忽略</button>
     </view>
   </view>
 
   <view class="card" wx:if="{{detail.ruleHits.length}}">
-    <view class="card-title">规则命中</view>
+    <view class="section-heading">
+      <text class="section-title">规则命中</text>
+      <text class="section-desc">{{detail.ruleHits.length}} 项</text>
+    </view>
     <view class="detail-row" wx:for="{{detail.ruleHits}}" wx:key="index">
       <text class="grow">{{item.ruleName}} · {{item.reason}}</text>
       <text class="num down">{{u.money(item.deduction, 1)}}</text>
@@ -62,8 +102,11 @@
   </view>
 
   <view class="card">
-    <view class="card-title">交易计划</view>
-    <view class="row wrap">
+    <view class="section-heading">
+      <text class="section-title">交易计划</text>
+      <text class="section-desc">买入前设定</text>
+    </view>
+    <view class="row wrap tag-list">
       <text class="tag active" wx:if="{{detail.hasStopLoss}}">有明确止损位</text>
       <text class="tag active" wx:if="{{detail.hasTarget}}">有目标位</text>
       <text class="tag active" wx:if="{{detail.hasPositionPlan}}">有仓位计划</text>

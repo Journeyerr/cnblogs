@@ -1,19 +1,82 @@
-.title { font-size: 34rpx; font-weight: 600; }
-.tagdir { font-size: 22rpx; padding: 6rpx 16rpx; border-radius: 8rpx; }
+.hero-card.buy { background: linear-gradient(135deg, #fff6f4, #fff 62%); }
+.hero-card.sell { background: linear-gradient(135deg, #f0fbf6, #fff 62%); }
+.title { font-size: 36rpx; font-weight: 700; }
+.code { font-size: 24rpx; color: var(--sub); font-weight: 400; margin-left: 12rpx; }
+.trade-time { margin-top: 8rpx; }
+.tagdir { font-size: 22rpx; padding: 8rpx 18rpx; border-radius: 999rpx; font-weight: 600; }
 .tagdir.buy { background: #fff2f0; color: var(--up); }
 .tagdir.sell { background: #eaf8f2; color: var(--down); }
-.divider { height: 1rpx; background: #ebeef5; margin: 20rpx 0; }
-.kv { display: flex; justify-content: space-between; padding: 10rpx 0; font-size: 28rpx; }
-.kv text:last-child { font-weight: 600; }
-.score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12rpx; }
-.score-cell { display: flex; flex-direction: column; align-items: center; background: #fafbfc; border: 1rpx solid #ebeef5; border-radius: 12rpx; padding: 16rpx 4rpx; }
-.score-cell text:first-child { font-size: 22rpx; color: #909399; }
-.score-cell text:last-child { font-size: 34rpx; font-weight: 600; }
-.score-cell.primary text:last-child { color: var(--primary); }
-.score-cell.result text:last-child { color: #e6a23c; }
-.detail-row { display: flex; align-items: center; gap: 12rpx; padding: 12rpx 0; border-bottom: 1rpx solid #f0f2f5; font-size: 26rpx; }
-.dim { color: #909399; min-width: 60rpx; }
-.pending-row { display: flex; align-items: center; gap: 10rpx; padding: 12rpx 0; border-bottom: 1rpx solid #f0f2f5; }
+
+.hero-amount { margin-top: 28rpx; }
+.amount { font-size: 52rpx; font-weight: 700; line-height: 1.2; margin-top: 6rpx; }
+.realized { font-size: 24rpx; font-weight: 600; margin-top: 10rpx; }
+.hero-metrics { display: flex; gap: 12rpx; margin-top: 24rpx; }
+.metric {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  background: rgba(255, 255, 255, .78);
+  border: 1rpx solid rgba(214, 224, 236, .7);
+  border-radius: 16rpx;
+  padding: 14rpx 12rpx;
+}
+.metric text:last-child { font-size: 28rpx; font-weight: 600; }
+.note-box {
+  margin-top: 20rpx;
+  background: #f8fafc;
+  border-radius: 14rpx;
+  padding: 16rpx 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10rpx; }
+.score-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  background: #fafbfc;
+  border: 1rpx solid #ebeef5;
+  border-radius: 14rpx;
+  padding: 16rpx 4rpx;
+}
+.score-cell text:first-child { font-size: 22rpx; color: var(--sub); }
+.score-cell text:last-child { font-size: 34rpx; font-weight: 700; }
+.score-summary { display: flex; gap: 12rpx; margin-top: 14rpx; }
+.score-total {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+}
+.score-total text:first-child { font-size: 24rpx; }
+.score-total text:last-child { font-size: 40rpx; font-weight: 700; }
+.score-total.primary { background: #eaf3ff; color: var(--primary); }
+.score-total.result { background: #fff7e6; color: #e6a23c; }
+
+.detail-row { display: flex; align-items: center; gap: 12rpx; padding: 14rpx 0; border-bottom: 1rpx solid #f0f2f5; font-size: 26rpx; }
+.detail-row:last-child { border-bottom: none; }
+.dim { color: #667085; background: #f3f6fa; border-radius: 8rpx; padding: 4rpx 10rpx; font-size: 22rpx; }
+.tag-list { padding-top: 4rpx; }
+.pending-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  background: #fafbfd;
+  border-radius: 14rpx;
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+}
+.pending-row:last-child { margin-bottom: 0; }
+.pending-name { font-size: 27rpx; font-weight: 600; margin-bottom: 4rpx; }
 .mini-btn { margin: 0; font-size: 22rpx; border-radius: 8rpx; }
 .mini-btn.plain { background: #fff; color: var(--primary); border: 1rpx solid var(--primary); }
 .mini-btn.primary { background: var(--primary); color: #fff; }
